@@ -132,9 +132,14 @@ const UI = {
    * @param {Object} data - Dati dei risultati
    */
   displayResults(data) {
+    const { title } = data.data;
     const { totalEpisodi, linkTrovati, linkMancanti, tempoElaborazione } = data.stats;
 
     this.elements.stats.innerHTML = `
+      <div class="stat-item">
+        <span class="stat-label">Trovato:</span>
+        <span class="stat-value">${title}</span>
+      </div>
       <div class="stat-item">
         <span class="stat-label">Episodi totali:</span>
         <span class="stat-value">${totalEpisodi}</span>
@@ -176,7 +181,7 @@ const UI = {
    */
   showCopySuccess() {
     const originalText = this.elements.copyBtn.textContent;
-    this.elements.copyBtn.textContent = '✓ Sucato!';
+    this.elements.copyBtn.textContent = '✓ Copiato!';
     setTimeout(() => {
       this.elements.copyBtn.textContent = originalText;
     }, 2000);
