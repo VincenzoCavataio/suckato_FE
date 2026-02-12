@@ -6,7 +6,7 @@
 const CONFIG = {
   // API Base URL - Può essere sovrascritto da variabile globale window.API_CONFIG
   apiUrl: (typeof window !== 'undefined' && window.API_CONFIG?.apiUrl) || 'http://localhost:3000',
-  apiTimeout: (typeof window !== 'undefined' && window.API_CONFIG?.apiTimeout) || 30000,
+  apiTimeout: (typeof window !== 'undefined' && window.API_CONFIG?.apiTimeout) || 120000,
 
   // Environment
   env: (typeof window !== 'undefined' && window.API_CONFIG?.env) || 'development',
@@ -31,7 +31,7 @@ const CONFIG = {
     if (this.env === 'development') {
       console.log('%c📋 Configurazione Frontend', 'color: #667eea; font-weight: bold;');
       console.log(`   API URL: ${this.apiUrl}`);
-      console.log(`   API Timeout: ${this.apiTimeout}ms`);
+      console.log(`   API Timeout: ${this.apiTimeout}ms (${(this.apiTimeout / 1000).toFixed(0)}s)`);
       console.log(`   Environment: ${this.env}\n`);
     }
   }
